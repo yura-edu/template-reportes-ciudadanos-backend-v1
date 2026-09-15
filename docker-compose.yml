@@ -1,14 +1,13 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: reportes-ciudadanos-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: yura
       POSTGRES_PASSWORD: yura
       POSTGRES_DB: reportes_ciudadanos
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 volumes:

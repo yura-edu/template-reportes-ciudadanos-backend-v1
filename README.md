@@ -10,12 +10,12 @@ partida curado para cursos universitarios LATAM.
 
 ## Setup
 
-Requisitos: Node 20+, pnpm 9+, Docker (para Postgres).
+Requisitos: Node 24+, pnpm 10+, Docker (para Postgres).
 
 ```bash
 pnpm install
 cp .env.example .env
-docker compose up -d            # levanta Postgres en :5432
+docker compose up -d            # levanta Postgres en :5432 (POSTGRES_PORT en .env)
 pnpm db:deploy                  # aplica migraciones
 pnpm db:seed                    # carga datos de ejemplo
 pnpm dev                        # API en http://localhost:3000/api
